@@ -86,6 +86,25 @@ export interface TelegramChatInviteLink {
   member_limit?: number;
 }
 
+// --- Update ---
+
+export interface TelegramUpdate {
+  update_id: number;
+  message?: TelegramMessage;
+  edited_message?: TelegramMessage;
+  channel_post?: TelegramMessage;
+  edited_channel_post?: TelegramMessage;
+  callback_query?: {
+    id: string;
+    from: TelegramUser;
+    message?: TelegramMessage;
+    inline_message_id?: string;
+    chat_instance: string;
+    data?: string;
+  };
+  [key: string]: unknown;
+}
+
 // --- Bot Command ---
 
 export interface TelegramBotCommand {

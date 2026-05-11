@@ -115,6 +115,10 @@ export function handleToolCall(
       return client.getUserProfilePhotos(user_id as number, opts);
     }
 
+    // ========== Receive Messages ==========
+    case 'tg_get_updates':
+      return client.getUpdates(Object.keys(args).length ? args : undefined);
+
     // ========== Pins & Invite Links ==========
     case 'tg_pin_chat_message': {
       const { chat_id, message_id, ...opts } = args;
@@ -140,7 +144,7 @@ export function createServer(config?: TelegramMcpConfig) {
 
   let client: TelegramClient | null = null;
 
-  // Register all 27 tools with annotations
+  // Register all 28 tools with annotations
   for (const tool of TOOLS) {
     server.registerTool(
       tool.name,
@@ -261,6 +265,7 @@ export function createServer(config?: TelegramMcpConfig) {
             tools_available: TOOLS.length,
             tool_categories: {
               bot_info: 2,
+              receive_messages: 1,
               send_messages: 8,
               edit_messages: 3,
               chat_management: 5,

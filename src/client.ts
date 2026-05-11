@@ -15,6 +15,7 @@ import type {
   TelegramWebhookInfo,
   TelegramChatInviteLink,
   TelegramBotCommand,
+  TelegramUpdate,
 } from './types.js';
 
 interface TelegramApiResponse<T> {
@@ -246,6 +247,12 @@ export class TelegramClient {
     opts?: Record<string, unknown>
   ): Promise<TelegramUserProfilePhotos> {
     return this.request('getUserProfilePhotos', { user_id: userId, ...opts });
+  }
+
+  // ========== Receive Messages ==========
+
+  async getUpdates(opts?: Record<string, unknown>): Promise<TelegramUpdate[]> {
+    return this.request('getUpdates', opts ?? {});
   }
 
   // ========== Pins & Invite Links ==========
