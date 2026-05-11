@@ -4,7 +4,7 @@
 [![npm version](https://img.shields.io/npm/v/@node2flow/telegram-bot-mcp.svg)](https://www.npmjs.com/package/@node2flow/telegram-bot-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-MCP (Model Context Protocol) server for Telegram Bot API. Send messages, manage chats, handle webhooks, and more through 27 tools.
+MCP (Model Context Protocol) server for Telegram Bot API. Send messages, manage chats, handle webhooks, and more through 28 tools.
 
 Works with Claude Desktop, Cursor, VS Code, and any MCP client.
 
@@ -69,7 +69,13 @@ Server starts on port 3000 (configurable via `PORT` env var). MCP endpoint: `htt
 
 ---
 
-## All Tools (27 tools)
+## All Tools (28 tools)
+
+### Receive Messages (1 tool)
+
+| Tool | Description |
+|---|---|
+| `tg_get_updates` | Get incoming updates via long polling (messages, callbacks, etc.) |
 
 ### Bot Info (2 tools)
 

@@ -45,7 +45,7 @@ export default {
     if (url.pathname === '/' && request.method === 'GET') {
       return addCors(Response.json({
         name: 'telegram-bot-mcp',
-        version: '1.0.2',
+        version: '1.0.4',
         status: 'ok',
         tools: TOOLS.length,
         transport: 'streamable-http',

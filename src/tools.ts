@@ -1,5 +1,5 @@
 /**
- * Telegram Bot API - MCP Tool Definitions (27 tools)
+ * Telegram Bot API - MCP Tool Definitions (28 tools)
  */
 
 export interface MCPToolDefinition {
@@ -676,6 +676,41 @@ export const TOOLS: MCPToolDefinition[] = [
         limit: { type: 'number', description: 'Max photos to return (1-100, default 100)' },
       },
       required: ['user_id'],
+    },
+  },
+
+  // ========== Receive Messages (1) ==========
+  {
+    name: 'tg_get_updates',
+    description:
+      'Get incoming updates (messages, callback queries, etc.) via long polling. Returns an array of Update objects. Passing offset = last_update_id + 1 acknowledges previous updates and removes them from the queue. Cannot be used if a webhook is active — delete it first with tg_delete_webhook.',
+    annotations: {
+      title: 'Get Updates',
+      readOnlyHint: false,
+      destructiveHint: true,
+      openWorldHint: true,
+    },
+    inputSchema: {
+      type: 'object',
+      properties: {
+        offset: {
+          type: 'number',
+          description: 'ID of the first update to return. Pass last update_id + 1 to acknowledge previous updates.',
+        },
+        limit: {
+          type: 'number',
+          description: 'Max updates to return (1-100, default 100)',
+        },
+        timeout: {
+          type: 'number',
+          description: 'Timeout in seconds for long polling (0 = short poll, default 0)',
+        },
+        allowed_updates: {
+          type: 'array',
+          items: { type: 'string' },
+          description: 'Update types to receive, e.g. ["message","callback_query"]. Omit to reuse the previous setting. Pass [] to reset to the default set.',
+        },
+      },
     },
   },
 
