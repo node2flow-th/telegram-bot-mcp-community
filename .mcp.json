@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "telegram": {
+      "command": "node",
+      "args": ["dist/index.js"],
+      "env": {
+        "TELEGRAM_BOT_TOKEN": "your-bot-token-here"
+      }
+    }
+  }
+}
