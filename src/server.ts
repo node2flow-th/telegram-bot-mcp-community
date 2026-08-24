@@ -2,10 +2,18 @@
  * Shared MCP Server — used by both Node.js (index.ts) and CF Worker (worker.ts)
  */
 
+import { z } from 'zod';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { TelegramClient } from './client.js';
 import { TOOLS } from './tools.js';
+
+// registerTool() requires a real Zod schema instance for runtime arg validation
+// (McpServer calls schema.safeParseAsync(args) internally). Our tool definitions
+// carry raw JSON Schema (see tools.ts) instead of Zod, so we hand the SDK a
+// permissive passthrough schema here and keep the detailed JSON Schema exposed
+// via the tools/list override below.
+const PASSTHROUGH_INPUT_SCHEMA = z.object({}).passthrough();
 
 export interface TelegramMcpConfig {
   botToken: string;
@@ -146,7 +154,7 @@ export function createServer(config?: TelegramMcpConfig) {
       tool.name,
       {
         description: tool.description,
-        inputSchema: tool.inputSchema as any,
+        inputSchema: PASSTHROUGH_INPUT_SCHEMA,
         annotations: tool.annotations,
       },
       async (args: Record<string, unknown>) => {
